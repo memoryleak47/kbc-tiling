@@ -1,5 +1,10 @@
-f=$(readlink -f main.p)
+cp core.p tmp/p.p
+inp=$(cat input)
+echo "cnf(a,axiom, output = $inp)." >> tmp/p.p
+
+f=$(readlink -f tmp/p.p)
 a=$(cd ~/twee; stack build &>/dev/null; stack exec twee -- $f --max-cps 1000 |& grep "output$" | tail -n 1 | cut -d "-" -f 1);
-echo 'from base import *' > p.py
-echo "t = $a" >> p.py
-python3 -B p.py
+
+cp core.py tmp/py.py
+echo "t = $a" >> tmp/py.py
+python3 -B tmp/py.py

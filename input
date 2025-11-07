@@ -1,0 +1,1 @@
+map(mul(n32, n192), map(mul(n32, n17), f))

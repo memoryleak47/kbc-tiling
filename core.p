@@ -20,23 +20,4 @@ cnf(a,axiom, concat(nil, X) = X). % note: not the other way around! This concat 
 
 cnf(a,axiom, tileND(L, tileND(R, F)) = tileND(concat(L, R), F)).
 
-% cnf(a,axiom, lhs1 = map(mul(n32, n17), f)).
-% cnf(a,axiom, lhs2 = map(mul(n32, n192), map(mul(n32, n17), f))).
-% cnf(a,axiom, lhs3 = map(mul(n32, n220), map(mul(n32, n192), map(mul(n32, n17), f)))).
-% cnf(a,axiom, lhs6 = map(mul(n32, n118), map(mul(n32, n117), map(mul(n32, n110), map(mul(n32, n220), map(mul(n32, n192), map(mul(n32, n17), f))))))).
-cnf(a,axiom, output = map(mul(n32, n192), map(mul(n32, n17), f))).
-
-cnf(a,axiom, fff = 
-
-o(o(o(o(o(o(
-j,
-map(n192, map(n32, j))),
-map(n192, t)),
-map(n192, map(n17, map(n32, map(n32, f))))),
-map(n192, t)),
-map(n192, map(n32, s(n32)))),
-s(n32))
-
-).
-
 cnf(a,axiom, aa != bb).
