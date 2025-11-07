@@ -64,7 +64,7 @@ def tileND(e):
     l = l + reorder[::-1]
 
     # join everything
-    for i, _ in list(enumerate(cs))[::-1]:
+    for i in range(n-1, -1, -1):
         ss = "j"
         for c2 in cs[:i][::-1]:
             ss = map(c2, map("n32", ss))
