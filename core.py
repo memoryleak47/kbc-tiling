@@ -53,7 +53,7 @@ def tileND(e):
     l = l + reorder
 
     # call f
-    ss = f
+    ss = reformat(f)
     for c2 in cs:
         ss = map("n32", ss)
     for c2 in cs[::-1]:
