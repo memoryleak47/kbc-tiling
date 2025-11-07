@@ -31,17 +31,16 @@ def tileND(e):
     # split everything
     for i in range(n):
         ss = "s(n32)"
-        for c2 in cs[:i]:
+        for c2 in cs[:i][::-1]:
             ss = map(c2, map("n32", ss))
         l.append(ss)
 
     # reorder
     reorder = []
     for i in range(1, n):
-        ss = "t"
+        ss = map(cs[i-1], "t")
         for c2 in cs[:i-1]:
             ss = map(c2, map("n32", ss))
-        ss = map(cs[i-1], ss)
         reorder.append(ss)
     l = l + reorder
 
@@ -59,7 +58,7 @@ def tileND(e):
     # join everything
     for i, _ in list(enumerate(cs))[::-1]:
         ss = "j"
-        for c2 in cs[:i]:
+        for c2 in cs[:i][::-1]:
             ss = map(c2, map("n32", ss))
         l.append(ss)
 
