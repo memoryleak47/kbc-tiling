@@ -1,6 +1,6 @@
 def handle(t):
     e = parse_expr(t)
-    reformat(e)
+    print(reformat(e))
 
 def reformat(e):
     if type(e) == tuple:
@@ -67,7 +67,7 @@ def tileND(e):
     s = "\n" + l.pop()
     for c in l[::-1]:
         s = "o(" + s + ",\n" + c + ")"
-    print(s)
+    return s
 
 def map(x, y):
     return "map(" + x + ", " + y + ")"
