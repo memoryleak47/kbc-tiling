@@ -1,1 +1,1 @@
-map(mul(n34, v0), map(mul(n32, v1), map(mul(n32, v2), map(mul(n32, v3), f))))
+map(mul(v0, v0), map(mul(n32, v1), map(mul(n32, v2), map(mul(n32, v3), f))))
