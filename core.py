@@ -48,7 +48,7 @@ def tileND(e):
             for c2 in cs[i:i+j+1][::-1]:
                 ss = map(c2, ss)
             for c2 in cs[:i][::-1]:
-                ss = map("p_" + c2, map("n32", ss))
+                ss = map(c2, map("n32", ss))
             reorder.append(ss)
     l = l + reorder
 
