@@ -19,5 +19,3 @@ cnf(a,axiom, concat(concat(A, B), C) = concat(A, concat(B, C))).
 cnf(a,axiom, concat(nil, X) = X). % note: not the other way around! This concat behaves a bit like a cons.
 
 cnf(a,axiom, tileND(L, tileND(R, F)) = tileND(concat(L, R), F)).
-
-cnf(a,axiom, aa != bb).

@@ -1,6 +1,7 @@
 cp core.p tmp/p.p
 inp=$(cat input)
 echo "cnf(a,axiom, output = $inp)." >> tmp/p.p
+echo "cnf(a,axiom, aa != bb)." >> tmp/p.p
 
 f=$(readlink -f tmp/p.p)
 a=$(cd ~/twee; stack build &>/dev/null; stack exec twee -- $f --max-cps 1000 |& awk -F'-> output' 'NF > 1 && $1 !~ /output/' | tail -n 1 | cut -d "-" -f 1);
@@ -10,4 +11,10 @@ echo "a=$a"
 echo
 
 echo "handle(\"$a\")" >> tmp/py.py
-python3 -B tmp/py.py
+b=$(python3 -B tmp/py.py)
+
+cp core.p tmp/tst.p
+echo "cnf(a,axiom, lhs = $inp)." >> tmp/tst.p
+echo "cnf(a,axiom, rhs = $b)." >> tmp/tst.p
+echo "cnf(a,conjecture, lhs = rhs)." >> tmp/tst.p
+twee tmp/tst.p --max-cps 1000 | grep "rhs -> lhs"
