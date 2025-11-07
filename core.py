@@ -37,15 +37,23 @@ def tileND(e):
 
     # reorder
     reorder = []
-    for i in range(1, n):
-        ss = map(cs[i-1], "t")
-        for c2 in cs[:i-1]:
-            ss = map(c2, map("n32", ss))
-        reorder.append(ss)
+
+    # i=n-2 to i=0
+    for i in range(n-2, -1, -1):
+        # i is the index of the n32 to move over.
+        # highest i means rightmost n32.
+        for j in range(n-i-1):
+            # j is how far we already moved it
+            ss = "t"
+            for c2 in cs[i:i+j+1][::-1]:
+                ss = map(c2, ss)
+            for c2 in cs[:i][::-1]:
+                ss = map("p_" + c2, map("n32", ss))
+            reorder.append(ss)
     l = l + reorder
 
     # call f
-    ss = "f"
+    ss = f
     for c2 in cs:
         ss = map("n32", ss)
     for c2 in cs[::-1]:
