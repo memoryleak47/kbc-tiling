@@ -1,28 +1,29 @@
-#!/usr/bin/python3 -B
+def handle(t):
+    e = parse_expr(t)
+    reformat(e)
 
-n118 = "n118"
-n117 = "n117"
-n110 = "n110"
-n192 = "n192"
-n220 = "n220"
-n17 = "n17"
-nil = "nil"
-f = "f"
+def reformat(e):
+    if type(e) == tuple:
+        if e[0] == "tileND":
+            return tileND(e)
+        else:
+            return e[0] + "(" + ",".join([reformat(x) for x in e[1]]) + ")"
+    return e
 
-def concat(x, y): return (x, y)
+def deconcat(e):
+    if type(e) == tuple and e[0] == "concat":
+        if e[1][1] == "nil":
+            return [e[1][0]]
+        return deconcat(e[1][0]) + deconcat(e[1][1])
+    return [e]
 
-def map(x, y):
-    return "map(" + x + ", " + y + ")"
+def tileNDparams(e):
+    cs = deconcat(e[1][0])
+    f = e[1][1]
+    return cs, f
 
-def flat(cs):
-    l = []
-    while cs != "nil":
-        l.append(cs[0])
-        cs = cs[1]
-    return l
-
-def tileND(cs, f):
-    cs = flat(cs)
+def tileND(e):
+    cs, f = tileNDparams(e)
 
     l = []
     n = len(cs)
@@ -68,13 +69,53 @@ def tileND(cs, f):
         s = "o(" + s + ",\n" + c + ")"
     print(s)
 
+def map(x, y):
+    return "map(" + x + ", " + y + ")"
 
-"""
-M(Mul(NV1, N32), J)
-J
-M(NV1, T)
-M(NV1, M(NV2, M(N32, M(N32, F))))
-M(NV1, T)
-M(NV1, M(N32, S(N32)))
-S(N32)
-"""
+def parse_expr(s):
+    s = s.strip()
+    pos = 0
+
+    def skip_ws():
+        nonlocal pos
+        while pos < len(s) and s[pos].isspace():
+            pos += 1
+
+    def parse_ident():
+        nonlocal pos
+        start = pos
+        while pos < len(s) and s[pos] not in '(), \t\n\r':
+            pos += 1
+        if start == pos:
+            raise ValueError(f"Expected identifier at {pos}")
+        return s[start:pos]
+
+    def parse_expr_inner():
+        nonlocal pos
+        skip_ws()
+        name = parse_ident()
+        skip_ws()
+        if pos < len(s) and s[pos] == '(':
+            pos += 1
+            args = []
+            skip_ws()
+            if pos < len(s) and s[pos] != ')':
+                while True:
+                    args.append(parse_expr_inner())
+                    skip_ws()
+                    if pos < len(s) and s[pos] == ',':
+                        pos += 1
+                        skip_ws()
+                        continue
+                    break
+            if pos >= len(s) or s[pos] != ')':
+                raise ValueError(f"Expected ')' at {pos}")
+            pos += 1
+            return (name, args)
+        return name
+
+    result = parse_expr_inner()
+    skip_ws()
+    if pos != len(s):
+        raise ValueError(f"Extra data at end: {s[pos:]}")
+    return result

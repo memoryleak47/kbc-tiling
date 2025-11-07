@@ -9,5 +9,5 @@ cp core.py tmp/py.py
 echo "a=$a"
 echo
 
-echo "t = $a" >> tmp/py.py
+echo "handle(\"$a\")" >> tmp/py.py
 python3 -B tmp/py.py
